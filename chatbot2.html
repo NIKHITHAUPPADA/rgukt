@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Centered Dialogflow Chatbot</title>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f3f6fc;
+            font-family: Arial, sans-serif;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Hide the floating chat bubble */
+        
+        df-messenger::part(df-messenger-button) {
+            display: none !important;
+        }
+        /* FORCE expanded chat window */
+        
+        df-messenger {
+            --df-messenger-chat-background-color: #ffffff;
+            --df-messenger-button-display: none;
+        }
+        /* OVERWRITE SHADOW DOM to stop bottom-right floating */
+        
+        df-messenger::part(chat-wrapper) {
+            position: relative !important;
+            bottom: auto !important;
+            right: auto !important;
+            left: auto !important;
+            top: auto !important;
+            margin: 0 auto !important;
+        }
+        /* Make the chatbox bigger and centered */
+        
+        .chatbox-wrapper {
+            width: 420px;
+            height: 600px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+        
+        df-messenger {
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <div class="chatbox-wrapper">
+            <df-messenger intent="WELCOME" chat-title="rguktchatbot" agent-id="a7ad7233-5f58-44f5-99d8-5fa96949709b" language-code="en">
+            </df-messenger>
+        </div>
+    </div>
+</body>
+
+</html>

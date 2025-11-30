@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGUKT Smart Assistant</title>
+
+    <!-- Dialogflow Messenger -->
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fc;
+        }
+        /* Layout */
+        
+        .container {
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px;
+        }
+        /* Left Section */
+        
+        .left {
+            width: 50%;
+            animation: slideIn 1.2s ease forwards;
+        }
+        
+        .left h1 {
+            font-size: 48px;
+            color: #1a237e;
+            margin-bottom: 20px;
+        }
+        
+        .left p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+        /* Simple fade-slide animation */
+        
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        /* Right section styling (only for visual layout) */
+        
+        .right {
+            width: 50%;
+            text-align: center;
+        }
+        
+        .chat-info {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        /* Dialogflow Messenger custom styling */
+        
+        df-messenger {
+            --df-messenger-bot-message: #e8eaf6;
+            --df-messenger-user-message: #1a237e;
+            --df-messenger-send-icon: #1a237e;
+            --df-messenger-button-titlebar-color: #1a237e;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 10px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #1a237e;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div center>
+
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="branch.html">Materials</a>
+                <a href="papers-branch.html">previous papers</a>
+
+                <a href="about.html">About</a>
+            </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- Left Animation Section -->
+        <div class="left">
+            <h1>RGUKT Smart Assistant</h1>
+            <p>
+                Your intelligent, fast, and reliable digital assistant built exclusively for RGUKT students.
+                <br><br> Ask anything about academics, campus info, exams, hostel details, or general queries. Designed with Dialogflow AI to provide instant, helpful, and accurate responses.<br><br> Click the chat icon at the bottom right to start chatting.
+
+            </p>
+        </div>
+
+
+    </div>
+
+
+    <!-- Dialogflow Chatbot -->
+    <df-messenger intent="WELCOME" chat-title="RGUKT Smart Assistant" agent-id="a7ad7233-5f58-44f5-99d8-5fa96949709b" language-code="en" class="chat-info">
+    </df-messenger>
+
+</body>
+
+</html>
